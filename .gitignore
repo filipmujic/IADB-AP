@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.xlsx
+*.txt
+!requirements.txt
+.ipynb_checkpoints/
