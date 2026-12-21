@@ -1,6 +1,8 @@
 # Mapping the audiovisual, animation and video game industries of the Pacific Alliance
 
-Code and aggregated data behind the firm and actor mapping of the IDB study of the audiovisual, animation and video game industries in Chile, Colombia, Mexico and Peru (2025–2026). Author of the mapping and of this repository: **Felipe Mujica Cominetti** (project director).
+Code and aggregated data behind the firm and actor mapping of the IDB study of the audiovisual, animation and video game industries in Chile, Colombia, Mexico and Peru (2025–2026). Author of the mapping: **Felipe Mujica Cominetti** (project director).
+
+**Authorship note.** I designed the classification funnel and ran the original Jupyter notebooks on the national registries of Chile, Colombia, Mexico and Peru. This repository is a cleaned, AI-assisted reproduction built from those notebooks (with Claude as coding assistant): it generalizes the funnel, publishes only aggregated counts and rebuilds the chart presented in Mexico City.
 
 ![Identified actors by country, sector and value-chain stage](figures/value_chain_bubbles.png)
 
