@@ -11,7 +11,11 @@ firms = pd.DataFrame({
 
 def test_routes():
     r = classify(firms)["route"].tolist()
-    assert r == ["direct", "direct", "purged", "purged", None, "rescued"]
+    assert r == ["direct", "rescued", "purged", "purged", None, "rescued"]
 
 def test_in_scope():
     assert len(in_scope(firms)) == 3
+
+def test_generic_software_dropped():
+    it = pd.DataFrame({"name": ["Consultora TI SpA"], "isic": ["620100"]})
+    assert classify(it)["route"].tolist() == [None]

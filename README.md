@@ -15,7 +15,7 @@ Code and aggregated data behind the firm and actor mapping of the IDB study of t
 
 The national registries were too large for spreadsheet tools (Colombia alone has about 2.3 million records), so they were processed in Python (pandas) in Jupyter notebooks, one per country, with a common **classification funnel** (`src/funnel.py`):
 
-1. **Direct route**: the activity code is a target ISIC Rev. 4 class (5911–5914 audiovisual, 6201 software / video games). National codes (SCIAN in Mexico, six-digit SII codes in Chile) are mapped to ISIC first.
+1. **Direct route**: any of the firm's activity codes is an audiovisual ISIC Rev. 4 class (5911–5914). Software (6201) is not a direct route: video game studios registered there enter only through step 2, which keeps out thousands of generic IT firms (the *strict filter*). National codes (SCIAN in Mexico, six-digit SII codes in Chile) are mapped to ISIC first.
 2. **Semantic rescue**: firms registered under other codes are kept if their name contains a sector keyword (FILM, ANIMACIÓN, VIDEOJUEGOS, GAMES...).
 3. **False-friend purge**: rescued firms are dropped when their main code is on a blacklist (car-window "films", TV repair, toy retail, cable TV...).
 

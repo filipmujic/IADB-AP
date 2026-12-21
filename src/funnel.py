@@ -3,7 +3,8 @@ firms in national business registries (Chile SII, Colombia RUES, Mexico DENUE,
 Peru SUNAT).
 
 Three steps, applied the same way in every country so results are comparable:
-1. Direct route: the firm's activity code is one of the target ISIC Rev. 4 codes.
+1. Direct route: any of the firm's activity codes is an audiovisual ISIC Rev. 4
+   class (5911-5914).
 2. Semantic rescue: the firm's legal or trade name contains a sector keyword,
    which catches firms registered under generic codes (e.g. software, advertising).
 3. False-friend purge: firms rescued by name are dropped if their main activity
@@ -19,8 +20,10 @@ import re
 import pandas as pd
 
 # ISIC Rev. 4: 5911 production, 5912 post-production, 5913 distribution,
-# 5914 exhibition, 6201 software development (video games are usually here).
-DIRECT_CODES = {"5911", "5912", "5913", "5914", "6201"}
+# 5914 exhibition. Software (6201) is NOT a direct route: video game studios
+# registered there are kept only if their name matches (strict filter), which
+# drops thousands of generic IT firms.
+DIRECT_CODES = {"5911", "5912", "5913", "5914"}
 
 KEYWORDS = re.compile(
     r"\b(AUDIOVISUAL|FILMS?|VIDEOJUEGOS|VIDEOGAMES|ANIMACI[OÓ]N|ANIMATION|"
